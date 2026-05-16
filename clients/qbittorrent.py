@@ -24,12 +24,13 @@ class qBittorrentClient:
         try:
             self._client.auth_log_in()
         
-        except qbittorrentapi.LoginFailed:
+        except qbittorrentapi.LoginFailed as exc:
             raise Exception(
-                f"<qbit|{self._client_config.url}> Failed to login to qBittorrent. "
-                f"Check your credentials and ensure qbittorrent-api>=2026.5.1 is installed "
-                f"for qBittorrent 5.x compatibility"
-            )
+                f"<qbit|{self._client_config.url}> Failed to login to "
+                f"qBittorrent. Check your credentials and ensure "
+                f"qbittorrent-api>=2026.5.1 is installed for "
+                f"qBittorrent 5.x compatibility"
+            ) from exc
         
         except qbittorrentapi.Forbidden403Error:
             raise Exception(f"<qbit|{self._client_config.url}> Failed to login to qBittorrent, temporarily banned, try again later")
